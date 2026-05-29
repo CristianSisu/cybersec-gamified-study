@@ -61,8 +61,24 @@
       const time = tel.time_on_task_seconds || 0;
 
       document.getElementById("pid").textContent = pid || "--------";
-      document.getElementById("posttest-link").href =
-        window.CSGS.pid.buildFormUrl(cfg.forms.postTest, { pid, condition, score, time });
+
+      // If the post-test Microsoft Form is not connected yet, show a disabled
+      // "coming soon" state instead of a link that 404s.
+      const postLink = document.getElementById("posttest-link");
+      if (cfg.forms.postTest.indexOf("PASTE_") !== -1) {
+        postLink.removeAttribute("href");
+        postLink.setAttribute("aria-disabled", "true");
+        postLink.classList.add("btn-disabled");
+        postLink.textContent = "Post-test questionnaire (coming soon)";
+        const note = document.createElement("span");
+        note.className = "form-pending-note";
+        note.textContent = "The questionnaire will be connected once the form is finalised.";
+        postLink.parentNode.appendChild(document.createElement("br"));
+        postLink.parentNode.appendChild(note);
+      } else {
+        postLink.href =
+          window.CSGS.pid.buildFormUrl(cfg.forms.postTest, { pid, condition, score, time });
+      }
     })();
   </script>
 </body>

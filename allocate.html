@@ -69,10 +69,24 @@
       document.getElementById("condition-note").textContent =
         "You have been assigned to the " + condition + " group.";
 
-      // Pre-fill the pre-test Form URL.
+      // Pre-fill the pre-test Form URL. If the Microsoft Form has not been
+      // connected yet (config still holds the PASTE_ placeholder), show a
+      // disabled "coming soon" state instead of a link that 404s.
       const cfg = window.CSGS_CONFIG;
-      const preUrl = window.CSGS.pid.buildFormUrl(cfg.forms.preTest, { pid, condition });
-      document.getElementById("pretest-link").href = preUrl;
+      const preLink = document.getElementById("pretest-link");
+      if (cfg.forms.preTest.indexOf("PASTE_") !== -1) {
+        preLink.removeAttribute("href");
+        preLink.setAttribute("aria-disabled", "true");
+        preLink.classList.add("btn-disabled");
+        preLink.textContent = "Pre-test questionnaire (coming soon)";
+        const note = document.createElement("span");
+        note.className = "form-pending-note";
+        note.textContent = "The questionnaire will be connected once the form is finalised.";
+        preLink.parentNode.appendChild(document.createElement("br"));
+        preLink.parentNode.appendChild(note);
+      } else {
+        preLink.href = window.CSGS.pid.buildFormUrl(cfg.forms.preTest, { pid, condition });
+      }
 
       // Copy-to-clipboard. Falls back to a manual select if the API is blocked.
       const copyBtn = document.getElementById("copy-pid");

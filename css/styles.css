@@ -122,6 +122,18 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .btn:hover:not(:disabled) { background: var(--c-primary-dark); }
 .btn:disabled { background: #999; cursor: not-allowed; }
 
+/* Anchor-as-button in a not-yet-available state (e.g. Form link pending). */
+.btn-disabled, .btn-disabled:hover {
+  background: #999;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.form-pending-note {
+  font-size: 0.9rem;
+  color: var(--c-text-secondary);
+  margin-top: var(--space-xs);
+}
+
 .btn-secondary {
   background: transparent;
   color: var(--c-primary);
