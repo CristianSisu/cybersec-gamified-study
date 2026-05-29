@@ -1,0 +1,51 @@
+<!--
+  control.html — Artefact B. The same 12 scenarios as the gamified arm,
+  presented as a continuous study guide. No interactivity, no scoring,
+  no progress bar (FR-11, NFR-4). All 12 items rendered by control.js
+  on load, grouped by sub-domain in fixed pedagogical order
+  (passwords → phishing → privacy, NFR-5).
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Study Guide — Cybersecurity Awareness Study</title>
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">Cybersecurity Awareness Study</div>
+  </header>
+
+  <main>
+    <h1>Cybersecurity Study Guide</h1>
+
+    <section class="card">
+      <p>Please read through the 12 short scenarios below at your own pace. Each scenario shows the multiple-choice options with the correct answer highlighted, followed by a short explanation.</p>
+      <p>When you have finished reading, scroll to the bottom and click <em>Continue to post-test</em>.</p>
+      <p class="progress-label">Your PID: <span id="pid">--------</span></p>
+    </section>
+
+    <!-- Items are appended here by control.js, grouped by domain. -->
+    <div id="study-content"></div>
+
+    <section class="card">
+      <p>Once you have finished reading the guide, click below to continue.</p>
+      <p>
+        <a id="continue-post" class="btn" href="post.html">Continue to post-test</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Solent University &middot; QHO634 Computing Project &middot; 2026
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/pid.js"></script>
+  <script src="js/telemetry.js"></script>
+  <script src="js/control.js"></script>
+</body>
+</html>

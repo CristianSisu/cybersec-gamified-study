@@ -1,0 +1,103 @@
+<!--
+  allocate.html — generates a PID, assigns condition, and forwards the
+  participant to the pre-test Microsoft Form (FR-3, FR-4, FR-5).
+  The page itself is shown briefly so the participant can see and copy
+  their PID before the Form opens.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Participant ID</title>
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">Cybersecurity Awareness Study</div>
+  </header>
+
+  <main>
+    <h1>Your Participant ID</h1>
+
+    <section class="card">
+      <p>Please make a note of the Participant ID below. You will be asked to enter it at the start of <strong>each</strong> questionnaire so your responses can be linked anonymously.</p>
+
+      <div class="pid-block" role="group" aria-labelledby="pid-label">
+        <span id="pid-label" class="sr-only">Your participant ID is</span>
+        <span class="pid-value" id="pid">--------</span>
+        <button type="button" class="btn btn-secondary" id="copy-pid" aria-describedby="pid-status">Copy</button>
+        <span class="pid-copy-status" id="pid-status" role="status" aria-live="polite"></span>
+      </div>
+
+      <p>Tip: keep this tab open. Your PID is also pre-filled into each Form link automatically.</p>
+    </section>
+
+    <section class="card">
+      <h2>Next step: pre-test questionnaire</h2>
+      <p>The button below opens the pre-test in a new tab. After you have submitted it, return to this tab and click <em>Begin learning activity</em>.</p>
+      <p>
+        <a id="pretest-link" class="btn" href="#" target="_blank" rel="noopener">Open pre-test questionnaire</a>
+      </p>
+      <p>
+        <button id="begin" class="btn btn-secondary">Begin learning activity</button>
+      </p>
+      <p id="condition-note" class="sr-only" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Solent University &middot; QHO634 Computing Project &middot; 2026
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/pid.js"></script>
+  <script>
+    /*
+     * Allocator. Three jobs:
+     *   1. Get-or-create the PID (FR-3) and display it (FR-4).
+     *   2. Allocate condition (FR-5) and persist it.
+     *   3. Build the pre-test Form URL with PID + condition pre-filled.
+     */
+    (function () {
+      const pid = window.CSGS.pid.getOrCreatePid();
+      const condition = window.CSGS.pid.allocateCondition(pid);
+      window.CSGS.pid.rememberCondition(condition);
+
+      document.getElementById("pid").textContent = pid;
+      document.getElementById("condition-note").textContent =
+        "You have been assigned to the " + condition + " group.";
+
+      // Pre-fill the pre-test Form URL.
+      const cfg = window.CSGS_CONFIG;
+      const preUrl = window.CSGS.pid.buildFormUrl(cfg.forms.preTest, { pid, condition });
+      document.getElementById("pretest-link").href = preUrl;
+
+      // Copy-to-clipboard. Falls back to a manual select if the API is blocked.
+      const copyBtn = document.getElementById("copy-pid");
+      const status = document.getElementById("pid-status");
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(pid);
+          status.textContent = "Copied!";
+        } catch (err) {
+          status.textContent = "Press Ctrl+C to copy.";
+          // Fallback: select the text node so the user can copy manually.
+          const range = document.createRange();
+          range.selectNodeContents(document.getElementById("pid"));
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        }
+        setTimeout(() => { status.textContent = ""; }, 2500);
+      });
+
+      // Route to the assigned artefact.
+      document.getElementById("begin").addEventListener("click", () => {
+        window.location.href = condition === "gamified" ? "gamified.html" : "control.html";
+      });
+    })();
+  </script>
+</body>
+</html>

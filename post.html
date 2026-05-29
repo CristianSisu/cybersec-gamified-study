@@ -1,0 +1,69 @@
+<!--
+  post.html — bridge page after the artefact (FR-13). Reads PID, condition,
+  score and time from sessionStorage and constructs the post-test Microsoft
+  Form URL with all four parameters pre-filled.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Post-test Questionnaire</title>
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">Cybersecurity Awareness Study</div>
+  </header>
+
+  <main>
+    <h1>Almost done — one last questionnaire</h1>
+
+    <section class="card">
+      <p>Thank you for completing the learning activity. The final step is a short post-test questionnaire (about 5 minutes).</p>
+
+      <div class="pid-block">
+        <span class="sr-only">Your participant ID is</span>
+        <span>Your PID: </span>
+        <span class="pid-value" id="pid">--------</span>
+      </div>
+
+      <p>
+        <a id="posttest-link" class="btn" href="#" target="_blank" rel="noopener">Open post-test questionnaire</a>
+      </p>
+      <p>Once you have submitted the questionnaire you may close this tab. Thank you very much for your time.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Solent University &middot; QHO634 Computing Project &middot; 2026
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/pid.js"></script>
+  <script src="js/telemetry.js"></script>
+  <script>
+    (function () {
+      const cfg = window.CSGS_CONFIG;
+      const pid = sessionStorage.getItem(cfg.storageKeys.pid) || "";
+      const condition = window.CSGS.pid.readCondition() || "";
+      const tel = window.CSGS.telemetry.snapshot();
+
+      // Score is recorded by gamified.js on completion; control.html records 0
+      // (the control arm has no scoring per FR-11).
+      let score = 0;
+      try {
+        const qs = JSON.parse(sessionStorage.getItem(cfg.storageKeys.quizState) || "{}");
+        score = qs.finalScore || 0;
+      } catch (e) {}
+
+      const time = tel.time_on_task_seconds || 0;
+
+      document.getElementById("pid").textContent = pid || "--------";
+      document.getElementById("posttest-link").href =
+        window.CSGS.pid.buildFormUrl(cfg.forms.postTest, { pid, condition, score, time });
+    })();
+  </script>
+</body>
+</html>

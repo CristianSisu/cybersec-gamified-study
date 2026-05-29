@@ -1,0 +1,160 @@
+{
+  "questions": [
+    {
+      "id": "Q1",
+      "domain": "password",
+      "stem": "Which of these passwords is the strongest?",
+      "options": [
+        { "key": "a", "text": "Summer2025" },
+        { "key": "b", "text": "john1990" },
+        { "key": "c", "text": "correct-horse-battery-staple-7" },
+        { "key": "d", "text": "Password123!" }
+      ],
+      "correct": "c",
+      "feedback": "Length matters more than complexity. A long passphrase of unrelated words is much harder to crack than a short password with symbols. NIST SP 800-63B recommends length and uniqueness over forced complexity rules."
+    },
+    {
+      "id": "Q2",
+      "domain": "password",
+      "stem": "You have accounts on 15 different websites. What's the safest password strategy?",
+      "options": [
+        { "key": "a", "text": "Use the same strong password everywhere — it's strong, so it's fine" },
+        { "key": "b", "text": "Use a password manager to generate and store a unique password for each site" },
+        { "key": "c", "text": "Use the same password but add the site name at the end (e.g., MyPass!Amazon)" },
+        { "key": "d", "text": "Write all passwords on a sticky note on your monitor" }
+      ],
+      "correct": "b",
+      "feedback": "Password reuse is one of the top causes of account compromise via credential stuffing. A password manager solves the 'I can't remember 15 unique passwords' problem."
+    },
+    {
+      "id": "Q3",
+      "domain": "password",
+      "stem": "A website you've never used emails you saying your password was found in a data breach on a different site. What should you do?",
+      "options": [
+        { "key": "a", "text": "Ignore — it's probably spam" },
+        { "key": "b", "text": "Change your password on the affected site, and on any other site where you reused it" },
+        { "key": "c", "text": "Reply asking for proof" },
+        { "key": "d", "text": "Click the link in the email to check your account" }
+      ],
+      "correct": "b",
+      "feedback": "Breach notifications are real (services like Have I Been Pwned send them). The risk isn't just the breached site — it's everywhere you reused that password. Don't click the email link though; go to the site directly."
+    },
+    {
+      "id": "Q4",
+      "domain": "password",
+      "stem": "Which of these is the WEAKEST indicator of a strong password?",
+      "options": [
+        { "key": "a", "text": "It's at least 12 characters long" },
+        { "key": "b", "text": "It's not a word found in any dictionary" },
+        { "key": "c", "text": "It contains an uppercase letter, a number, and a symbol" },
+        { "key": "d", "text": "It hasn't been used on any other account" }
+      ],
+      "correct": "c",
+      "feedback": "Forced complexity rules ('must contain uppercase, number, symbol') were once standard but produce predictable patterns (Password1!). Modern guidance (NIST 2017) prioritises length and uniqueness."
+    },
+    {
+      "id": "Q5",
+      "domain": "phishing",
+      "stem": "You receive an email from support@paypa1.com saying your account is locked and you need to verify within 24 hours by clicking a link. What's the biggest red flag?",
+      "options": [
+        { "key": "a", "text": "The 24-hour deadline creates urgency" },
+        { "key": "b", "text": "The sender domain is paypa1.com (with a '1' instead of 'l')" },
+        { "key": "c", "text": "The email is asking you to click a link" },
+        { "key": "d", "text": "The email mentions your account being locked" }
+      ],
+      "correct": "b",
+      "feedback": "All four are warning signs, but a spoofed domain is the single most diagnostic indicator — it tells you definitively this is not from the real company. Always check the sender domain character-by-character."
+    },
+    {
+      "id": "Q6",
+      "domain": "phishing",
+      "stem": "You get an SMS: 'Royal Mail: your parcel could not be delivered, pay £1.99 redelivery fee at [link].' You weren't expecting a parcel. What should you do?",
+      "options": [
+        { "key": "a", "text": "Pay the £1.99 — it's only small" },
+        { "key": "b", "text": "Click the link to see what the parcel is" },
+        { "key": "c", "text": "Ignore and delete the message" },
+        { "key": "d", "text": "Reply STOP to unsubscribe" }
+      ],
+      "correct": "c",
+      "feedback": "This is a common UK smishing scam. Replying confirms your number is active. Real couriers don't take redelivery payment via SMS link. If unsure, go to the courier's official website."
+    },
+    {
+      "id": "Q7",
+      "domain": "phishing",
+      "stem": "Your 'manager' emails you from a Gmail address (not the work domain) asking you to urgently buy gift cards for a client and send them the codes. What should you do?",
+      "options": [
+        { "key": "a", "text": "Buy the gift cards quickly to keep your manager happy" },
+        { "key": "b", "text": "Reply asking them to confirm via the work email or a phone call" },
+        { "key": "c", "text": "Forward to a colleague to handle" },
+        { "key": "d", "text": "Buy the gift cards but only spend half what they asked" }
+      ],
+      "correct": "b",
+      "feedback": "This is 'CEO fraud' / business email compromise. The unusual sender domain plus urgency plus an unusual request (gift cards) is the classic pattern. Always verify out-of-band — different channel, known contact details."
+    },
+    {
+      "id": "Q8",
+      "domain": "phishing",
+      "stem": "Which of these is LEAST likely to be a phishing attempt?",
+      "options": [
+        { "key": "a", "text": "An email from your bank addressed 'Dear Customer' asking you to confirm your details" },
+        { "key": "b", "text": "A LinkedIn notification email saying you have a new connection request, sent to the email you signed up with" },
+        { "key": "c", "text": "A text saying 'HMRC: you are due a tax refund of £342, click here to claim'" },
+        { "key": "d", "text": "An email from 'IT Support' asking you to log in to a portal to keep your account active" }
+      ],
+      "correct": "b",
+      "feedback": "Real banks address you by name. HMRC never texts about refunds. IT-support credential-harvesting is a top corporate phishing vector. Genuine LinkedIn notifications, sent to the address you registered, are usually legitimate (though always check the sender domain)."
+    },
+    {
+      "id": "Q9",
+      "domain": "privacy",
+      "stem": "A new mobile game asks for permission to access your contacts, location, microphone, and photos on first launch. What's the best first action?",
+      "options": [
+        { "key": "a", "text": "Allow all — it won't work otherwise" },
+        { "key": "b", "text": "Deny all permissions and see whether the game still works" },
+        { "key": "c", "text": "Allow only the microphone — that one seems harmless" },
+        { "key": "d", "text": "Uninstall the app and write a bad review" }
+      ],
+      "correct": "b",
+      "feedback": "Permission requests should match the app's actual function. A game that needs your contacts probably doesn't. Deny first; the app will prompt again if a permission is genuinely needed for a feature."
+    },
+    {
+      "id": "Q10",
+      "domain": "privacy",
+      "stem": "You're using public WiFi at a café. Which activity carries the MOST risk?",
+      "options": [
+        { "key": "a", "text": "Browsing news websites" },
+        { "key": "b", "text": "Logging into your online banking without a VPN" },
+        { "key": "c", "text": "Streaming a video" },
+        { "key": "d", "text": "Sending a WhatsApp message" }
+      ],
+      "correct": "b",
+      "feedback": "The risk on open WiFi isn't usually eavesdropping (HTTPS protects most traffic) but rogue hotspots and session hijacking. Banking deserves a VPN or, better, mobile data. WhatsApp and most modern apps use end-to-end encryption."
+    },
+    {
+      "id": "Q11",
+      "domain": "privacy",
+      "stem": "Two-factor authentication (2FA) is offered on your email account. What's the best choice?",
+      "options": [
+        { "key": "a", "text": "Don't enable it — too much hassle" },
+        { "key": "b", "text": "Enable it via SMS" },
+        { "key": "c", "text": "Enable it via an authenticator app or hardware key" },
+        { "key": "d", "text": "Enable it but only for logins from new devices" }
+      ],
+      "correct": "c",
+      "feedback": "2FA dramatically reduces account takeover risk. SMS 2FA is better than nothing but vulnerable to SIM-swap attacks. Authenticator apps (Google Authenticator, Authy) or hardware keys (YubiKey) are stronger."
+    },
+    {
+      "id": "Q12",
+      "domain": "privacy",
+      "stem": "A friend posts a photo on Instagram of the two of you and tags your location at your home address. What should you do?",
+      "options": [
+        { "key": "a", "text": "Nothing — they're allowed to post their own photos" },
+        { "key": "b", "text": "Ask them to remove the location tag and consider whether the photo itself reveals identifying information" },
+        { "key": "c", "text": "Block them" },
+        { "key": "d", "text": "Post the same photo of them so they understand" }
+      ],
+      "correct": "b",
+      "feedback": "Location tagging at home addresses creates real-world risk (burglary, stalking). It's reasonable to ask friends to remove location data without escalating. Most platforms also let you control who can tag you."
+    }
+  ]
+}

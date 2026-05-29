@@ -1,0 +1,88 @@
+<!--
+  gamified.html — Artefact A. Interactive quiz with immediate feedback,
+  scoring, progress, sub-domain badges, and completion summary.
+  Implements FR-6 through FR-10, FR-15 (with FR-12 telemetry, FR-13 handoff).
+  All quiz logic lives in js/gamified.js; this file is markup only.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quiz — Cybersecurity Awareness Study</title>
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">Cybersecurity Awareness Study</div>
+  </header>
+
+  <main>
+    <!-- ============ Quiz screen (visible during the quiz) ============ -->
+    <section id="quiz-screen" aria-labelledby="quiz-h">
+      <h1 id="quiz-h" class="sr-only">Cybersecurity Quiz</h1>
+
+      <div class="quiz-header">
+        <div class="score-pill" aria-live="polite">
+          Score: <span id="score">0</span> / <span id="score-max">120</span>
+        </div>
+        <div class="progress-label">PID: <span id="pid">--------</span></div>
+      </div>
+
+      <div class="progress-label" id="progress-label">Question 1 of 12</div>
+      <div class="progress-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+
+      <div class="card" id="question-card">
+        <h2 id="stem">Loading…</h2>
+        <ul class="option-list" id="options" role="list"></ul>
+
+        <div class="feedback-panel" id="feedback" hidden aria-live="polite">
+          <div class="feedback-headline" id="feedback-headline"></div>
+          <p id="feedback-text"></p>
+        </div>
+
+        <button id="next" class="btn" hidden>Next question</button>
+      </div>
+    </section>
+
+    <!-- ============ Completion screen (hidden until the last question is answered) ============ -->
+    <section id="complete-screen" aria-labelledby="complete-h" hidden>
+      <h1 id="complete-h">All done — well played!</h1>
+
+      <div class="card">
+        <h2>
+          Your final score: <span id="final-score">0</span> / <span id="final-max">120</span>
+          (<span id="final-pct">0</span>%)
+        </h2>
+
+        <h3>Breakdown by topic</h3>
+        <ul>
+          <li>Passwords: <span id="bd-password">0</span> / 4</li>
+          <li>Phishing: <span id="bd-phishing">0</span> / 4</li>
+          <li>Privacy: <span id="bd-privacy">0</span> / 4</li>
+        </ul>
+
+        <h3>Badges earned</h3>
+        <p class="progress-label">A badge unlocks when you score 4 out of 4 in a topic.</p>
+        <div class="badge-row" id="badges" aria-live="polite"></div>
+
+        <p>
+          <a id="continue-post" class="btn" href="post.html">Continue to post-test</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Solent University &middot; QHO634 Computing Project &middot; 2026
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/pid.js"></script>
+  <script src="js/telemetry.js"></script>
+  <script src="js/gamified.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!--
+  index.html — Landing and consent page (FR-1, FR-2).
+  Static markup only; consent-gate logic is at the bottom of the file.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cybersecurity Awareness Study — Welcome</title>
+  <meta name="description" content="Participant information and consent for a Solent University BSc dissertation study comparing two cybersecurity training formats." />
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">Cybersecurity Awareness Study</div>
+  </header>
+
+  <main>
+    <h1>Welcome — and thank you for taking part</h1>
+
+    <section class="card" aria-labelledby="purpose-h">
+      <h2 id="purpose-h">What is this study?</h2>
+      <p>This is a final-year BSc (Hons) Computing dissertation project at Southampton Solent University (module QHO634, ethics application 004268). It compares two formats for short cybersecurity-awareness training: an interactive quiz format and a written study-guide format.</p>
+      <p>You will spend roughly <strong>15&ndash;20 minutes</strong> in total: a short pre-test, a learning activity (one of the two formats — assigned automatically), and a short post-test.</p>
+    </section>
+
+    <section class="card" aria-labelledby="vol-h">
+      <h2 id="vol-h">Voluntariness and your rights</h2>
+      <ul>
+        <li>Taking part is entirely voluntary.</li>
+        <li>You may stop at any time by closing the browser tab; no data from an incomplete session is retained.</li>
+        <li>No personal information is collected by this website. You will be assigned a random Participant ID (PID) which you enter on each questionnaire so your responses can be linked anonymously.</li>
+        <li>You must be aged 18 or over to take part.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="data-h">
+      <h2 id="data-h">Data and contact</h2>
+      <p>Responses to the pre-test and post-test are collected via Microsoft Forms and stored on Solent University's secure Microsoft 365 tenant. Anonymised data may be reported in the dissertation and any subsequent publications.</p>
+      <p>For questions or to withdraw your data after participating, contact the researcher: <strong>Cristian Sisu</strong> &mdash; <a href="mailto:5cristiansisu@solent.ac.uk">5cristiansisu@solent.ac.uk</a>. Supervisor and ethics complaints details are provided on the consent form.</p>
+    </section>
+
+    <section class="card" aria-labelledby="consent-h">
+      <h2 id="consent-h">Consent</h2>
+      <div class="consent-block">
+        <input type="checkbox" id="consent" aria-describedby="consent-desc" />
+        <label for="consent">
+          <strong>I confirm</strong> that I am 18 or over, I have read the information above, I understand that my participation is voluntary, and I consent to take part in this study.
+        </label>
+      </div>
+      <p id="consent-desc" class="sr-only">You must tick this box to enable the Continue button.</p>
+
+      <button id="continue" class="btn" disabled aria-disabled="true">Continue</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Solent University &middot; QHO634 Computing Project &middot; 2026
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script>
+    /*
+     * Consent gate (FR-2). The Continue button is disabled until the consent
+     * checkbox is ticked. On click we route to the allocator page, which will
+     * generate the PID and assign condition before sending the participant
+     * to the pre-test Microsoft Form.
+     */
+    (function () {
+      const cb = document.getElementById("consent");
+      const btn = document.getElementById("continue");
+
+      cb.addEventListener("change", () => {
+        btn.disabled = !cb.checked;
+        btn.setAttribute("aria-disabled", String(!cb.checked));
+      });
+
+      btn.addEventListener("click", () => {
+        if (!cb.checked) return;
+        window.location.href = "allocate.html";
+      });
+    })();
+  </script>
+</body>
+</html>
