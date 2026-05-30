@@ -22,10 +22,10 @@ const CONFIG = Object.freeze({
   // Microsoft Forms URLs (paste the pre-filled link template here, with tokens).
   forms: {
     // Pre-test runs BEFORE participants reach the artefact.
-    preTest: "https://forms.office.com/PASTE_PRE_TEST_URL_HERE?pid={{PID}}&condition={{CONDITION}}",
+    preTest: "https://forms.office.com/Pages/ResponsePage.aspx?id=zeSE1hpJd0W_M1RkeNcuPPquJaPrwtNIiMNRKgL3t5lUQlBRWkJBRFg5QVpBVzhZWFFCOEhYVkRNRC4u&r8abbf561aa1147fca67fcba7b76aeb5b={{PID}}&rc1d0b11c013846e2b251f8cb55925922={{CONDITION}}",
 
     // Post-test runs AFTER the artefact, so it also receives score and time.
-    postTest: "https://forms.office.com/PASTE_POST_TEST_URL_HERE?pid={{PID}}&condition={{CONDITION}}&score={{SCORE}}&time={{TIME}}",
+    postTest: "https://forms.office.com/Pages/ResponsePage.aspx?id=zeSE1hpJd0W_M1RkeNcuPPquJaPrwtNIiMNRKgL3t5lUM05XRlpIVTBaRU5PM1U0T1lEWFlJN0U0Vy4u&r632057bf403e49b28de594f5dc2bb38a={{PID}}&r21bd5552e5b244728c98da32143f5f92={{CONDITION}}&ra41c45a78b304eaf841506afed57df8d={{SCORE}}&r4cc5c6b77d7842149a145c20f32f8d4a={{TIME}}",
   },
 
   // Quiz behaviour.
