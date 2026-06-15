@@ -105,6 +105,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 }
 
 /* --- Buttons ------------------------------------------------------------- */
+[hidden] { display: none !important; }
 .btn {
   display: inline-block;
   background: var(--c-primary);

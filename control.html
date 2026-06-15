@@ -1,9 +1,8 @@
 <!--
-  control.html — Artefact B. The same 12 scenarios as the gamified arm,
-  presented as a continuous study guide. No interactivity, no scoring,
-  no progress bar (FR-11, NFR-4). All 12 items rendered by control.js
-  on load, grouped by sub-domain in fixed pedagogical order
-  (passwords → phishing → privacy, NFR-5).
+  control.html — Artefact B. Same 12 scenarios as the gamified arm, but
+  presented as a click-to-reveal study guide: one item at a time with a
+  progress bar, no scoring, no badges, no shuffle (fixed pedagogical order:
+  passwords -> phishing -> privacy, NFR-5). Implements FR-11.
 -->
 <!doctype html>
 <html lang="en">
@@ -20,22 +19,42 @@
   </header>
 
   <main>
-    <h1>Cybersecurity Study Guide</h1>
+    <!-- ============ Study screen (visible during the guide) ============ -->
+    <section id="study-screen" aria-labelledby="study-h">
+      <h1 id="study-h" class="sr-only">Cybersecurity Study Guide</h1>
 
-    <section class="card">
-      <p>Please work through the 12 short scenarios below at your own pace. Each scenario shows a multiple-choice question; click the option you think is correct to reveal the answer and a short explanation.</p>
-      <p>When you have finished, scroll to the bottom and click <em>Continue to post-test</em>.</p>
-      <p class="progress-label">Your PID: <span id="pid">--------</span></p>
+      <div class="quiz-header">
+        <div class="progress-label">PID: <span id="pid">--------</span></div>
+      </div>
+
+      <div class="progress-label" id="progress-label">Scenario 1 of 12</div>
+      <div class="progress-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+
+      <div class="card" id="question-card">
+        <h2 id="stem">Loading&hellip;</h2>
+        <ul class="option-list" id="options" role="list"></ul>
+
+        <div class="feedback-panel" id="feedback" hidden aria-live="polite">
+          <div class="feedback-headline" id="feedback-headline"></div>
+          <p id="feedback-text"></p>
+        </div>
+
+        <button id="next" class="btn" hidden>Next scenario</button>
+      </div>
     </section>
 
-    <!-- Items are appended here by control.js, grouped by domain. -->
-    <div id="study-content"></div>
+    <!-- ============ Completion screen (hidden until last scenario revealed) ============ -->
+    <section id="complete-screen" aria-labelledby="complete-h" hidden>
+      <h1 id="complete-h">All scenarios complete</h1>
 
-    <section class="card">
-      <p>Once you have finished reading the guide, click below to continue.</p>
-      <p>
-        <a id="continue-post" class="btn" href="post.html">Continue to post-test</a>
-      </p>
+      <div class="card">
+        <p>You have worked through all 12 scenarios. Click below to continue to the post-test questionnaire.</p>
+        <p>
+          <a id="continue-post" class="btn" href="post.html">Continue to post-test</a>
+        </p>
+      </div>
     </section>
   </main>
 
